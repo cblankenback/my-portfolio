@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Github, X } from 'lucide-react';
+import { ExternalLink, Github, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import myloCampusImg from "../assets/mylocampus.png";
+import bocHackathonImg from "../assets/boc-hackathon.png";
 import hackathonImg from "../assets/hackathon.png";
 import ossoImg from "../assets/osso.png";
 import dash1Img from "../assets/powerbi.png";
@@ -17,10 +19,13 @@ interface Project {
   description: string;
   tech: string[];
   github?: string;
+  website?: string;
   video?: string;
   details: string[];
   image: string;
   modalImage?: string;
+  imageFit?: 'cover' | 'contain';
+  imageBg?: string;
 }
 
 // Type for ProjectModal props
@@ -31,6 +36,25 @@ interface ProjectModalProps {
 }
 
 const projectsData: Project[] = [
+  {
+    title: 'Mylo Campus (Founding Engineer · 450+ Users)',
+    description: 'Student rewards platform connecting university students with local businesses through exclusive deals and promotions.',
+    tech: ['Flutter', 'React', 'Next.js', 'Supabase', 'PostgreSQL', 'Cloudflare', 'CI/CD'],
+    website: 'https://mylocampus.ca',
+    details: [
+      'Problem: University students want accessible local discounts while local businesses need a direct way to reach and retain campus customers.',
+      'Solution: Architected and built a cross-platform mobile and web student rewards platform using Flutter, React, Next.js, and Supabase.',
+      'Key Features:',
+      '  - Cross-platform mobile app (Flutter) and web platform (React & Next.js)',
+      '  - PostgreSQL database schemas, authentication, backend integrations, and business management functionality on Supabase',
+      '  - Development, staging, and production CI/CD pipelines secured with Cloudflare DNS and Zero Trust access controls',
+      '  - Unit, integration, and golden file regression testing alongside AI-assisted penetration testing',
+      "Impact: Launched in fall 2026 with 450+ registered users and supported partnerships with the Carleton University Students' Association (CUSA) and Chick-fil-A, including a 200 free sandwiches campaign."
+    ],
+    image: myloCampusImg,
+    imageFit: 'contain',
+    imageBg: '#0029f2',
+  },
   {
     title: 'KellerApp (uOttaHack 7 Hackathon Winner 🥇 850+ participants)',
     description: 'Real-time British Sign Language (BSL) translator web app.',
@@ -45,6 +69,23 @@ const projectsData: Project[] = [
     ],
     image: hackathonMeImg,
     modalImage: hackathonImg,
+  },
+  {
+    title: 'Real-Time Sentiment Analysis Dashboard (Bank of Canada AI Hackathon 🥈 2nd Place)',
+    description: 'Interactive real-time sentiment analysis dashboard built in a 5-person team for the Bank of Canada internal AI hackathon (May 2026).',
+    tech: ['Python', 'Generative AI', 'HTMX', 'Web Data Extraction', 'Data Visualization'],
+    details: [
+      'Problem: Analysts needed a fast way to monitor and visualize shifting sentiment signals from live web sources in real time.',
+      'Solution: Built an interactive sentiment analysis dashboard combining automated web data extraction, generative AI classification, and dynamic HTMX updates.',
+      'Key Features:',
+      '  - Automated web data extraction pipeline feeding live unstructured text',
+      '  - Generative AI-powered sentiment extraction and signal scoring',
+      '  - Interactive, lightweight data visualization UI built with HTMX and Python',
+      'Impact: Placed 2nd overall in the May 2026 internal Bank of Canada AI Hackathon as part of a five-person team.'
+    ],
+    image: bocHackathonImg,
+    imageFit: 'contain',
+    imageBg: '#074866',
   },
   {
     title: 'Azure Data Engineering Project on COVID-19 Dataset',
@@ -225,11 +266,16 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
               <X className="w-6 h-6" />
             </button>
             {(project.modalImage || project.image) && (
-              <img
-                src={project.modalImage || project.image}
-                alt={project.title}
-                className="w-full h-48 object-cover rounded-xl mb-4"
-              />
+              <div
+                className="w-full h-48 rounded-xl mb-4 overflow-hidden flex items-center justify-center"
+                style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
+              >
+                <img
+                  src={project.modalImage || project.image}
+                  alt={project.title}
+                  className={`w-full h-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                />
+              </div>
             )}
             <h3 className="text-2xl font-bold text-gray-900 mb-1">{project.title}</h3>
             <p className="text-gray-700 mb-2">{project.description}</p>
@@ -270,7 +316,18 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                 </div>
               )}
             </div>
-            <div className="flex gap-6 mt-10">
+            <div className="flex flex-wrap gap-4 mt-10">
+              {project.website && (
+                <a
+                  href={project.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700 transition"
+                >
+                  <ExternalLink className="w-5 h-5" />
+                  Visit Website
+                </a>
+              )}
               {project.github && (
                 <a
                   href={project.github}
@@ -338,12 +395,15 @@ export default function Projects() {
               className="group relative bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer flex flex-col h-full"
               onClick={() => setSelectedProject(project)}
             >
-              <div className="aspect-video overflow-hidden bg-gray-100 flex items-center justify-center">
+              <div
+                className="aspect-video overflow-hidden bg-gray-100 flex items-center justify-center"
+                style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
+              >
                 {project.image ? (
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transform transition-transform duration-300 group-hover:scale-110"
+                    className={`w-full h-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'} transform transition-transform duration-300 group-hover:scale-110`}
                   />
                 ) : (
                   <span className="text-gray-400">No image</span>
@@ -362,12 +422,25 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-                <div className="flex gap-6 mt-auto pt-6">
+                <div className="flex flex-wrap gap-4 mt-auto pt-6">
+                  {project.website && (
+                    <a
+                      href={project.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap rounded-lg bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700 transition"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                      Visit Website
+                    </a>
+                  )}
                   {project.github && (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
                       className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap rounded-lg bg-black text-white font-semibold shadow hover:bg-gray-900 transition"
                     >
                       <Github className="w-5 h-5" />
@@ -379,6 +452,7 @@ export default function Projects() {
                       href={project.video}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
                       className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap rounded-lg bg-orange-500 text-white font-semibold shadow hover:bg-orange-600 transition"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-3A2.25 2.25 0 008.25 5.25V9m7.5 0v10.5A2.25 2.25 0 0113.5 21h-3a2.25 2.25 0 01-2.25-2.25V9m7.5 0h.75A2.25 2.25 0 0121 11.25v1.5A2.25 2.25 0 0118.75 15H17.5m-11-6h-.75A2.25 2.25 0 003 11.25v1.5A2.25 2.25 0 005.25 15H6.5m0-6V5.25A2.25 2.25 0 018.75 3h6.5A2.25 2.25 0 0117.5 5.25V9" /></svg>

@@ -1,43 +1,108 @@
-import { Briefcase, GraduationCap } from 'lucide-react';
+import { Briefcase, ExternalLink, GraduationCap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+interface TimelineItem {
+  year: string;
+  title: string;
+  company: string;
+  companyUrl?: string;
+  summary?: string;
+  description: string | string[];
+  icon: 'work' | 'education';
+  skills: string[];
+}
 
-const timelineData = [
+const timelineData: TimelineItem[] = [
   {
     year: 'Feb 2026 - Present',
     title: 'Data Engineer',
     company: 'Bank of Canada',
+    summary:
+      'Supporting Bank of Canada economists and analysts by building data pipelines and internal tools that help them access and use financial and economic data.',
     description: [
-      'Ingesting Cannex time series financial data via REST API into Azure Databricks weekly, transforming through raw/standardized/curated layers for downstream analytics.',
-      'Processing Dow Jones news data (5 searches, up to 26 shards of up to 8GB each, ingested weekly) through Databricks pipelines to support AI-driven communications analysis for Bank of Canada public statements.',
-      'Managing Unity Catalog permissions across schemas, enforcing access controls for sensitive financial datasets.',
-      'Won 2nd place in internal AI hackathon (team of 5). Built a real-time Reddit sentiment analysis dashboard using HTMX and generative AI for financial signal monitoring.',
-      'Working in Agile sprints using Azure DevOps for CI/CD, Git version control, and pull request workflows.',
+      'Develop and maintain 4 production data pipelines using Azure Databricks, Python, PySpark, SQL, and Delta Lake, processing millions of records.',
+      'Integrate AI models into data pipelines to extract information from unstructured data and generate structured columns for downstream analytics.',
+      'Developed an on-demand AI-powered pull request review pipeline with tool calling capabilities to retrieve code changes, query Databricks tables, and post review comments.',
+      'Designed context engineering workflows for automated code reviews, providing relevant information upfront to reduce unnecessary tool calls.',
+      'Migrated pipeline orchestration from Azure Data Factory (ADF) to Databricks Lakeflow Jobs.',
+      'Improved a shared data engineering framework by building reusable view management utilities used across pipelines to retain access permissions during deployments.',
+      'Reduced daily pipeline runtime by 5 minutes by replacing unnecessary Parquet reads and writes with DataFrame transformations.',
+      'Build ingestion and transformation workflows using REST APIs, incremental processing, dimensional modelling, and a layered data architecture (Raw, Standardized, and Curated).',
+      'Contributed to an internal data management application using React, Go, and Databricks REST APIs.',
+      'Maintain and troubleshoot CI/CD pipelines using Azure DevOps to deploy code across development, staging, and production environments.',
+      'Manage production releases, resolve incidents and data discrepancies, and work closely with testers and stakeholders.',
+      'Placed 2nd in an internal AI hackathon as part of a five-person team, developing a real-time sentiment analysis dashboard using generative AI, web data extraction, and HTMX.',
     ],
     icon: 'work',
     skills: [
       'Azure Databricks',
-      'REST API',
-      'Data Pipelines',
+      'PySpark',
+      'Python',
+      'SQL',
+      'Delta Lake',
+      'Lakeflow Jobs',
       'Unity Catalog',
-      'HTMX',
+      'REST APIs',
+      'React',
+      'Go',
       'Generative AI',
-      'Sentiment Analysis',
+      'Tool Calling',
+      'Context Engineering',
+      'HTMX',
       'Azure DevOps',
-      'Git',
-      'Agile Methodologies',
+      'CI/CD',
+      'Agile',
+    ],
+  },
+  {
+    year: 'Sep 2025 - Present',
+    title: 'Founding Engineer',
+    company: 'Mylo Campus',
+    companyUrl: 'https://mylocampus.ca',
+    summary:
+      'Building a student rewards platform that connects students with local businesses through exclusive deals and promotions.',
+    description: [
+      'Architected and developed a mobile and web platform using Flutter, React, Next.js, and Supabase.',
+      'Designed PostgreSQL database schemas, authentication, backend integrations, and business management functionality.',
+      'Set up development, staging, and production environments with CI/CD pipelines to manage deployments between environments.',
+      'Configured Cloudflare DNS and Zero Trust access controls to secure development and staging environments.',
+      'Implemented unit, integration, and golden file regression tests to maintain application reliability.',
+      'Use multi-agent AI development workflows to coordinate planning, implementation, and code reviews.',
+      'Conducted AI-assisted penetration testing to identify application security vulnerabilities.',
+      'Launched in fall 2026, gaining 450+ registered users.',
+      "Supported partnerships with the Carleton University Students' Association (CUSA) and Chick-fil-A, including a promotional campaign offering 200 free sandwiches.",
+    ],
+    icon: 'work',
+    skills: [
+      'Flutter',
+      'Dart',
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'PostgreSQL',
+      'Cloudflare',
+      'Zero Trust',
+      'CI/CD',
+      'GitHub',
+      'Full-Stack Development',
+      'Multi-Agent Systems',
+      'Unit & Integration Testing',
+      'Golden File Testing',
     ],
   },
   {
     year: 'Sep 2025 - Feb 2026',
     title: 'Data Engineer',
     company: 'Transport Canada',
+    summary:
+      "Supported the modernization of Canada's rail safety data infrastructure by migrating legacy Oracle data pipelines to Azure Databricks and improving data processing, reliability, and governance.",
     description: [
-      'Migrating legacy Oracle pipelines to Azure Databricks for rail safety data, achieving 15x performance improvement (reduced runtime from 30 minutes to 2 minutes).',
-      'Building 30+ reference and transaction tables (5M+ rows) using PySpark, Delta Lake, and medallion architecture with bronze/silver/gold layers.',
-      'Built automated data quality testing framework to validate null values and referential integrity, preventing errors from reaching production dashboards.',
-      'Creating comprehensive documentation for migrated pipelines and replacing static mapping tables with dynamic transformations, eliminating monthly manual maintenance.',
-      'Managing Unity Catalog permissions (5+ schemas) and collaborating in Agile sprints using Azure DevOps for Git version control, pull requests, code reviews, and bi-weekly sprint planning.',
+      'Migrated legacy Oracle pipelines to Azure Databricks for rail safety data, achieving a 15x performance improvement (reduced runtime from 30 minutes to 2 minutes).',
+      'Built 30+ reference and transaction tables (5M+ rows) using PySpark, Delta Lake, and medallion architecture with bronze/silver/gold layers.',
+      'Built an automated data quality testing framework to validate null values and referential integrity, preventing errors from reaching production dashboards.',
+      'Created comprehensive documentation for migrated pipelines and replaced static mapping tables with dynamic transformations, eliminating monthly manual maintenance.',
+      'Managed Unity Catalog permissions across 5+ schemas and collaborated in Agile sprints using Azure DevOps for Git version control, pull requests, code reviews, and bi-weekly sprint planning.',
     ],
     icon: 'work',
     skills: [
@@ -45,35 +110,38 @@ const timelineData = [
       'PySpark',
       'Delta Lake',
       'Unity Catalog',
+      'Azure Data Factory',
       'Data Pipelines',
       'Data Engineering',
-      'Python (Programming Language)',
+      'Python',
       'Oracle',
       'SQL',
       'Data Quality',
-      'Azure DevOps Services',
+      'Azure DevOps',
       'Git',
       'Medallion Architecture',
-      'ETL (Extract, Transform, Load)',
+      'ETL/ELT',
       'Pipeline Migration',
-      'Agile Methodologies',
+      'Agile',
     ],
   },
   {
-    year: 'May - Sep 2025',
+    year: 'May 2025 - Sep 2025',
     title: 'Software Developer (Co-op)',
-    company: 'Natural Resources Canada',
+    company: 'Natural Resources Canada (NRCan)',
+    summary:
+      'Contributed to the development and maintenance of government web applications, focusing on digital services, process automation, and application reliability.',
     description: [
-      'Helped develop 3 full-stack public-facing web applications using Power Pages for front-end interfaces and Power Automate/Dynamics 365 for backend CRM workflows',
-      'Built auto-save functionality using REST APIs to prevent data loss on lengthy government forms, automatically saving user progress after typing inactivity',
-      'Assisted in creating internal tools and documentation to extract CRM data for reporting purposes',
-      'Participated in Agile Scrums over 4 months, contributing to user story management and task tracking through Azure DevOps',
-      'Customized user interfaces and business logic using Power Apps / Power Automate to improve usability for government staff',
-      'Contributed to writing user stories and technical requirements in Azure DevOps to support sprint development',
-      'Performed comprehensive regression testing across multiple applications to ensure system reliability',
-      'Researched Playwright implementation for automated testing and created documentation and demo for potential team adoption',
-      'Supported UAT issue resolution by collaborating with senior developers to identify and implement fixes',
-      'Documented technical procedures including Playwright setup guides and auto-save implementation steps',
+      'Helped develop 3 full-stack public-facing web applications using Power Pages for front-end interfaces and Power Automate/Dynamics 365 for backend CRM workflows.',
+      'Built auto-save functionality using REST APIs to prevent data loss on lengthy government forms, automatically saving user progress after typing inactivity.',
+      'Assisted in creating internal tools and documentation to extract CRM data for reporting purposes.',
+      'Participated in Agile Scrums over 4 months, contributing to user story management and task tracking through Azure DevOps.',
+      'Customized user interfaces and business logic using Power Apps / Power Automate to improve usability for government staff.',
+      'Contributed to writing user stories and technical requirements in Azure DevOps to support sprint development.',
+      'Performed comprehensive regression testing across multiple applications to ensure system reliability.',
+      'Researched Playwright implementation for automated testing and created documentation and demo for potential team adoption.',
+      'Supported UAT issue resolution by collaborating with senior developers to identify and implement fixes.',
+      'Documented technical procedures including Playwright setup guides and auto-save implementation steps.',
     ],
     icon: 'work',
     skills: [
@@ -83,7 +151,7 @@ const timelineData = [
       'Power Pages',
       'Dynamics 365',
       'Microsoft Power BI',
-      'Azure DevOps Services',
+      'Azure DevOps',
       'SQL',
       'User Story Development',
       'Unit Testing',
@@ -95,10 +163,12 @@ const timelineData = [
   },
   {
     year: 'May 2024 - Aug 2024',
-    title: 'Data Analyst / Jr. Quantitative Analyst (Co-op)',
+    title: 'Data Analyst (Co-op)',
     company: 'Canada Revenue Agency',
+    summary:
+      'Supported data analytics and reporting initiatives through large-scale data processing, statistical analysis, data quality improvements, and automation.',
     description: [
-      'Created a data pipeline and automation script to import and clean third-party vendor data into SQL databases, enabling daily processing of 5K+ records that couldn\'t be handled manually.',
+      "Created a data pipeline and automation script to import and clean third-party vendor data into SQL databases, enabling daily processing of 5K+ records that couldn't be handled manually.",
       'Developed SQL queries and designed Power BI dashboards to visualize data sets of 100M+ rows.',
       'Built 2 reusable Python and R scripts that remain in active use by the team.',
       'Found inconsistencies affecting ~15% of records in large datasets and suggested fixes which were then implemented.',
@@ -124,9 +194,8 @@ const timelineData = [
     year: 'Sep 2021 - Dec 2025',
     title: 'Bachelor of Technology (Honours), Business Systems Development',
     company: 'Algonquin College of Applied Arts and Technology',
-    description: `GPA of 3.77/4. Focused on business systems, data, and technology.\n` +
-      `\n` +
-      `Learn more: https://www.algonquincollege.com/sat/program/bachelor-of-technology-in-business-systems-development/`,
+    description:
+      'GPA of 3.77/4. Coursework: Strategic Business Intelligence, Advanced Database Design and SQL, and Business Analytics and Advanced BI.',
     icon: 'education',
     skills: [
       'Data Analytics & BI',
@@ -226,13 +295,29 @@ export default function Timeline() {
                     </span>
 
                     <h3 className="text-xl font-bold text-gray-900">{item.title}</h3>
-                    <p className="text-indigo-600 font-medium">{item.company}</p>
+                    {item.companyUrl ? (
+                      <a
+                        href={item.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-medium underline-offset-2 hover:underline ${
+                          index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'
+                        }`}
+                      >
+                        {item.company}
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    ) : (
+                      <p className="text-indigo-600 font-medium">{item.company}</p>
+                    )}
 
-                    <p className="text-gray-600 mt-2 text-left">
+                    <div className="text-gray-600 mt-3 text-left space-y-2">
+                      {item.summary && (
+                        <p className="text-gray-700 font-medium">{item.summary}</p>
+                      )}
                       {item.icon === 'education' ? (
-                        <>
-                          GPA of <strong>3.77/4</strong>. Focused on business systems,
-                          data, and technology.
+                        <p>
+                          GPA of <strong>3.77/4</strong> (Dean's Honour List). Coursework: Strategic Business Intelligence, Advanced Database Design and SQL, and Business Analytics and Advanced BI.
                           <br />
                           <a
                             href="https://www.algonquincollege.com/sat/program/bachelor-of-technology-in-business-systems-development/"
@@ -242,20 +327,20 @@ export default function Timeline() {
                           >
                             Learn more
                           </a>
-                        </>
-                      ) : (Array.isArray(item.description) ? (
+                        </p>
+                      ) : Array.isArray(item.description) ? (
                         <ul className="list-disc list-inside space-y-1 text-left">
                           {item.description.map((point, i) => (
                             <li key={i}>{point}</li>
                           ))}
                         </ul>
                       ) : (
-                        item.description
-                      ))}
-                    </p>
+                        <p>{item.description}</p>
+                      )}
+                    </div>
 
                     {item.skills?.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-3 justify-center md:justify-start">
+                      <div className="flex flex-wrap gap-2 mt-4 justify-center md:justify-start">
                         {item.skills.map((skill, i) => (
                           <span
                             key={i}
