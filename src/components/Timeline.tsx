@@ -1,14 +1,13 @@
-import { Briefcase, ExternalLink, GraduationCap } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 
 interface TimelineItem {
   year: string;
   title: string;
   company: string;
   companyUrl?: string;
-  summary?: string;
+  summary: string;
   description: string | string[];
-  icon: 'work' | 'education';
+  type: 'work' | 'education';
   skills: string[];
 }
 
@@ -17,8 +16,7 @@ const timelineData: TimelineItem[] = [
     year: 'Feb 2026 - Present',
     title: 'Data Engineer',
     company: 'Bank of Canada',
-    summary:
-      'Supporting Bank of Canada economists and analysts by building data pipelines and internal tools that help them access and use financial and economic data.',
+    summary: 'I maintain four pipelines that process millions of financial and economic records for economists and analysts.',
     description: [
       'Develop and maintain 4 production data pipelines using Azure Databricks, Python, PySpark, SQL, and Delta Lake, processing millions of records.',
       'Integrate AI models into data pipelines to extract information from unstructured data and generate structured columns for downstream analytics.',
@@ -33,7 +31,7 @@ const timelineData: TimelineItem[] = [
       'Manage production releases, resolve incidents and data discrepancies, and work closely with testers and stakeholders.',
       'Placed 2nd in an internal AI hackathon as part of a five-person team, developing a real-time sentiment analysis dashboard using generative AI, web data extraction, and HTMX.',
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'Azure Databricks',
       'PySpark',
@@ -59,8 +57,7 @@ const timelineData: TimelineItem[] = [
     title: 'Founding Engineer',
     company: 'Mylo Campus',
     companyUrl: 'https://mylocampus.ca',
-    summary:
-      'Building a student rewards platform that connects students with local businesses through exclusive deals and promotions.',
+    summary: 'I built the mobile and web apps for a student rewards platform with 450+ registered users.',
     description: [
       'Architected and developed a mobile and web platform using Flutter, React, Next.js, and Supabase.',
       'Designed PostgreSQL database schemas, authentication, backend integrations, and business management functionality.',
@@ -72,7 +69,7 @@ const timelineData: TimelineItem[] = [
       'Launched in fall 2026, gaining 450+ registered users.',
       "Supported partnerships with the Carleton University Students' Association (CUSA) and Chick-fil-A, including a promotional campaign offering 200 free sandwiches.",
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'Flutter',
       'Dart',
@@ -95,8 +92,7 @@ const timelineData: TimelineItem[] = [
     year: 'Sep 2025 - Feb 2026',
     title: 'Data Engineer',
     company: 'Transport Canada',
-    summary:
-      "Supported the modernization of Canada's rail safety data infrastructure by migrating legacy Oracle data pipelines to Azure Databricks and improving data processing, reliability, and governance.",
+    summary: 'I migrated rail safety pipelines from Oracle to Azure Databricks, cutting runtime from 30 minutes to 2.',
     description: [
       'Migrated legacy Oracle pipelines to Azure Databricks for rail safety data, achieving a 15x performance improvement (reduced runtime from 30 minutes to 2 minutes).',
       'Built 30+ reference and transaction tables (5M+ rows) using PySpark, Delta Lake, and medallion architecture with bronze/silver/gold layers.',
@@ -104,7 +100,7 @@ const timelineData: TimelineItem[] = [
       'Created comprehensive documentation for migrated pipelines and replaced static mapping tables with dynamic transformations, eliminating monthly manual maintenance.',
       'Managed Unity Catalog permissions across 5+ schemas and collaborated in Agile sprints using Azure DevOps for Git version control, pull requests, code reviews, and bi-weekly sprint planning.',
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'Azure Databricks',
       'PySpark',
@@ -129,8 +125,7 @@ const timelineData: TimelineItem[] = [
     year: 'May 2025 - Sep 2025',
     title: 'Software Developer (Co-op)',
     company: 'Natural Resources Canada (NRCan)',
-    summary:
-      'Contributed to the development and maintenance of government web applications, focusing on digital services, process automation, and application reliability.',
+    summary: 'I helped build three public web apps and added autosave so people could keep their progress on long forms.',
     description: [
       'Helped develop 3 full-stack public-facing web applications using Power Pages for front-end interfaces and Power Automate/Dynamics 365 for backend CRM workflows.',
       'Built auto-save functionality using REST APIs to prevent data loss on lengthy government forms, automatically saving user progress after typing inactivity.',
@@ -143,7 +138,7 @@ const timelineData: TimelineItem[] = [
       'Supported UAT issue resolution by collaborating with senior developers to identify and implement fixes.',
       'Documented technical procedures including Playwright setup guides and auto-save implementation steps.',
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'Agile Methodologies',
       'Microsoft Power Apps',
@@ -165,15 +160,14 @@ const timelineData: TimelineItem[] = [
     year: 'May 2024 - Aug 2024',
     title: 'Data Analyst (Co-op)',
     company: 'Canada Revenue Agency',
-    summary:
-      'Supported data analytics and reporting initiatives through large-scale data processing, statistical analysis, data quality improvements, and automation.',
+    summary: 'I automated daily imports of 5,000+ records and built Power BI dashboards for datasets with over 100 million rows.',
     description: [
       "Created a data pipeline and automation script to import and clean third-party vendor data into SQL databases, enabling daily processing of 5K+ records that couldn't be handled manually.",
       'Developed SQL queries and designed Power BI dashboards to visualize data sets of 100M+ rows.',
       'Built 2 reusable Python and R scripts that remain in active use by the team.',
       'Found inconsistencies affecting ~15% of records in large datasets and suggested fixes which were then implemented.',
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'SQL',
       'Power BI',
@@ -194,9 +188,10 @@ const timelineData: TimelineItem[] = [
     year: 'Sep 2021 - Dec 2025',
     title: 'Bachelor of Technology (Honours), Business Systems Development',
     company: 'Algonquin College of Applied Arts and Technology',
+    summary: "Dean’s Honour List · GPA 3.77/4",
     description:
-      'GPA of 3.77/4. Coursework: Strategic Business Intelligence, Advanced Database Design and SQL, and Business Analytics and Advanced BI.',
-    icon: 'education',
+      'Coursework: Strategic Business Intelligence, Advanced Database Design and SQL, and Business Analytics and Advanced BI.',
+    type: 'education',
     skills: [
       'Data Analytics & BI',
       'Advanced SQL',
@@ -212,13 +207,14 @@ const timelineData: TimelineItem[] = [
     year: 'May 2023 - Aug 2023',
     title: 'Info Tech User Support Assistant (Internship)',
     company: 'City of Ottawa',
+    summary: 'I created onboarding guides and videos and helped staff troubleshoot technical issues.',
     description: [
       'Created training documents and videos for future new hires onboarding.',
       'Provided technical assistance and support to customers via phone, email, and online chat.',
       'Troubleshoot and resolve technical issues, answered employee questions, and provided training and guidance as needed.',
       'Documented customer interactions and technical issues in a fast-paced, deadline-driven environment.',
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'User Support',
       'Troubleshooting',
@@ -234,12 +230,13 @@ const timelineData: TimelineItem[] = [
     year: 'May 2022 - Aug 2022',
     title: 'Info Tech User Support Assistant (Internship)',
     company: 'City of Ottawa',
+    summary: 'I provided technical support to city employees by phone, email and chat.',
     description: [
       'Worked in a team of 10-15 professionals whose mandate was to provide innovative and strategic technology solutions to City of Ottawa employees.',
       'Responsible for providing technical assistance and support to customers via phone, email, and online chat. Duties included troubleshooting and resolving technical issues, answering employee questions, and providing training and guidance as needed.',
       'Documented customer interactions and technical issues in a detailed/accurate manner in a fast-paced, deadline-driven environment.',
     ],
-    icon: 'work',
+    type: 'work',
     skills: [
       'User Support',
       'Teamwork',
@@ -252,126 +249,56 @@ const timelineData: TimelineItem[] = [
 
 export default function Timeline() {
   return (
-    <section id="timeline" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2
-          className="text-3xl md:text-4xl font-semibold text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          Experience & Education
-        </motion.h2>
-
-        <div className="relative">
-          {/* centre line only on desktop */}
-          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-line" />
-
-          <div className="space-y-12">
-            {timelineData.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`
-                  flex flex-col items-center
-                  md:flex-row ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}
-                `}
-              >
-                {/* content */}
-                <div className="w-full md:w-1/2 md:px-8">
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    className={`
-                      bg-panel border border-line p-6 rounded-sm shadow-md
-                      text-center
-                      ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}
-                    `}
-                  >
-                    <span className="inline-block px-3 py-1 bg-line text-accent rounded-full text-sm font-medium mb-2">
-                      {item.year}
-                    </span>
-
-                    <h3 className="text-xl font-semibold text-white">{item.title}</h3>
-                    {item.companyUrl ? (
-                      <a
-                        href={item.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 text-accent hover:text-accent font-medium underline-offset-2 hover:underline ${
-                          index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'
-                        }`}
-                      >
-                        {item.company}
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <p className="text-accent font-medium">{item.company}</p>
-                    )}
-
-                    <div className="text-muted mt-3 text-left space-y-2">
-                      {item.summary && (
-                        <p className="text-slate-300 font-medium">{item.summary}</p>
-                      )}
-                      {item.icon === 'education' ? (
-                        <p>
-                          GPA of <strong>3.77/4</strong> (Dean's Honour List). Coursework: Strategic Business Intelligence, Advanced Database Design and SQL, and Business Analytics and Advanced BI.
-                          <br />
-                          <a
-                            href="https://www.algonquincollege.com/sat/program/bachelor-of-technology-in-business-systems-development/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-accent underline"
-                          >
-                            Learn more
-                          </a>
-                        </p>
-                      ) : Array.isArray(item.description) ? (
-                        <ul className="list-disc list-inside space-y-1 text-left">
-                          {item.description.map((point, i) => (
-                            <li key={i}>{point}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p>{item.description}</p>
-                      )}
-                    </div>
-
-                    {item.skills?.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-4 justify-center md:justify-start">
-                        {item.skills.map((skill, i) => (
-                          <span
-                            key={i}
-                            className="px-3 py-1 bg-line text-slate-200 rounded-full text-xs font-medium"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </motion.div>
-                </div>
-
-                {/* icon */}
-                <motion.div
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                  className="w-12 h-12 rounded-full bg-line flex items-center justify-center z-10 my-4 md:my-0"
-                >
-                  {item.icon === 'work' ? (
-                    <Briefcase className="w-6 h-6 text-white" />
+    <section id="timeline" className="py-12 md:py-20">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-center leading-tight mb-8 md:mb-12">Experience & Education</h2>
+        <div className="divide-y divide-line">
+          {timelineData.map(item => (
+            <article key={item.year} className="grid md:grid-cols-[14rem_1fr] gap-2 py-5 md:py-7">
+              <p className="font-mono text-sm text-muted md:pt-1">{item.year}</p>
+              <div className="min-w-0">
+                <h3 className="text-xl font-semibold leading-tight">{item.title}</h3>
+                <p className="text-accent mt-1">
+                  {item.companyUrl ? (
+                    <a href={item.companyUrl} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:underline">
+                      {item.company}
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  ) : item.company}
+                </p>
+                <p className="mt-2 text-slate-300">{item.summary}</p>
+                <details className="group text-muted">
+                  <summary className="inline-flex min-h-11 items-center gap-2 cursor-pointer text-sm font-medium text-accent list-none [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">Read more</span>
+                    <span className="hidden group-open:inline">Show less</span>
+                    <span className="sr-only"> about {item.title} at {item.company}, {item.year}</span>
+                    <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
+                  </summary>
+                  {Array.isArray(item.description) ? (
+                    <ul className="list-disc pl-5 space-y-2 marker:text-accent">
+                      {item.description.map(point => <li key={point}>{point}</li>)}
+                    </ul>
                   ) : (
-                    <GraduationCap className="w-6 h-6 text-white" />
+                    <p>{item.description}</p>
                   )}
-                </motion.div>
-
-                {/* placeholder for opposite side (desktop only) */}
-                <div className="hidden md:block md:w-1/2" />
-              </motion.div>
-            ))}
-          </div>
+                  {item.type === 'education' && (
+                    <a href="https://www.algonquincollege.com/sat/program/bachelor-of-technology-in-business-systems-development/"
+                      target="_blank" rel="noopener noreferrer" className="text-accent underline">
+                      Program details
+                    </a>
+                  )}
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    {item.skills.map(skill => (
+                      <span key={skill} className="px-3 py-1 bg-line text-slate-200 rounded-full text-xs">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </details>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
