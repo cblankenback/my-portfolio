@@ -252,10 +252,10 @@ const timelineData: TimelineItem[] = [
 
 export default function Timeline() {
   return (
-    <section id="timeline" className="py-20 bg-gradient-to-b from-white to-gray-50">
+    <section id="timeline" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-16"
+          className="text-3xl md:text-4xl font-semibold text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -265,7 +265,7 @@ export default function Timeline() {
 
         <div className="relative">
           {/* centre line only on desktop */}
-          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-gray-200" />
+          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-line" />
 
           <div className="space-y-12">
             {timelineData.map((item, index) => (
@@ -281,26 +281,26 @@ export default function Timeline() {
                 `}
               >
                 {/* content */}
-                <div className="w-full md:w-1/2 px-8">
+                <div className="w-full md:w-1/2 md:px-8">
                   <motion.div
                     whileHover={{ scale: 1.02 }}
                     className={`
-                      bg-white p-6 rounded-lg shadow-md
+                      bg-panel border border-line p-6 rounded-sm shadow-md
                       text-center
                       ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}
                     `}
                   >
-                    <span className="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm font-medium mb-2">
+                    <span className="inline-block px-3 py-1 bg-line text-accent rounded-full text-sm font-medium mb-2">
                       {item.year}
                     </span>
 
-                    <h3 className="text-xl font-bold text-gray-900">{item.title}</h3>
+                    <h3 className="text-xl font-semibold text-white">{item.title}</h3>
                     {item.companyUrl ? (
                       <a
                         href={item.companyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-medium underline-offset-2 hover:underline ${
+                        className={`inline-flex items-center gap-1.5 text-accent hover:text-accent font-medium underline-offset-2 hover:underline ${
                           index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'
                         }`}
                       >
@@ -308,12 +308,12 @@ export default function Timeline() {
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     ) : (
-                      <p className="text-indigo-600 font-medium">{item.company}</p>
+                      <p className="text-accent font-medium">{item.company}</p>
                     )}
 
-                    <div className="text-gray-600 mt-3 text-left space-y-2">
+                    <div className="text-muted mt-3 text-left space-y-2">
                       {item.summary && (
-                        <p className="text-gray-700 font-medium">{item.summary}</p>
+                        <p className="text-slate-300 font-medium">{item.summary}</p>
                       )}
                       {item.icon === 'education' ? (
                         <p>
@@ -323,7 +323,7 @@ export default function Timeline() {
                             href="https://www.algonquincollege.com/sat/program/bachelor-of-technology-in-business-systems-development/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-700 underline"
+                            className="text-accent underline"
                           >
                             Learn more
                           </a>
@@ -344,7 +344,7 @@ export default function Timeline() {
                         {item.skills.map((skill, i) => (
                           <span
                             key={i}
-                            className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium"
+                            className="px-3 py-1 bg-line text-slate-200 rounded-full text-xs font-medium"
                           >
                             {skill}
                           </span>
@@ -358,7 +358,7 @@ export default function Timeline() {
                 <motion.div
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
-                  className="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center z-10 my-4 md:my-0"
+                  className="w-12 h-12 rounded-full bg-line flex items-center justify-center z-10 my-4 md:my-0"
                 >
                   {item.icon === 'work' ? (
                     <Briefcase className="w-6 h-6 text-white" />

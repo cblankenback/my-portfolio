@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Code, Database, BrainCircuit, Cloud, BarChart3, Terminal, Sparkles, LayoutGrid } from 'lucide-react';
+import { Code, Database, BrainCircuit, Cloud, BarChart3, Terminal, Layers, LayoutGrid } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const coreSkills = [
@@ -157,7 +157,7 @@ export default function Skills() {
   const selectedCategory = skillCategories.find((c) => c.id === activeTab);
 
   return (
-        <section id="skills" className="py-12 bg-white">
+        <section id="skills" className="py-20">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -166,12 +166,9 @@ export default function Skills() {
               viewport={{ once: true }}
               className="text-center mb-6"
             >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+          <h2 className="text-3xl md:text-4xl font-semibold text-white mb-2">
             Skills &amp; Expertise
           </h2>
-          <p className="text-gray-600 text-sm md:text-base">
-            Core stack at a glance — pick a category to explore more
-          </p>
         </motion.div>
 
             {/* Compact Category Tabs */}
@@ -179,13 +176,13 @@ export default function Skills() {
               <button
                 type="button"
                 onClick={() => setActiveTab('core')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition cursor-pointer ${activeTab === 'core'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium transition cursor-pointer ${activeTab === 'core'
+                    ? 'bg-accent text-black'
+                    : 'bg-line text-slate-300 hover:bg-slate-700'
                   }`}
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                Core Stack
+                <Layers className="w-3.5 h-3.5" />
+                Overview
               </button>
 
               {skillCategories.map((cat) => {
@@ -196,10 +193,10 @@ export default function Skills() {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveTab(cat.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium transition cursor-pointer ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-accent text-black'
+                    : 'bg-line text-slate-300 hover:bg-slate-700'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -211,9 +208,9 @@ export default function Skills() {
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition cursor-pointer ${activeTab === 'all'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium transition cursor-pointer ${activeTab === 'all'
+                ? 'bg-accent text-black'
+                : 'bg-line text-slate-300 hover:bg-slate-700'
               }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -237,19 +234,19 @@ export default function Skills() {
               return (
                 <div
                   key={category.id}
-                  className="bg-gray-50/80 border border-gray-100 p-5 rounded-xl flex flex-col text-left"
+                  className="bg-panel border border-line p-5 rounded-sm flex flex-col text-left"
                 >
                   <div className="flex items-center gap-2.5 mb-3">
-                    <div className="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4 text-indigo-600" />
+                    <div className="w-8 h-8 bg-line rounded-full flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-accent" />
                     </div>
-                    <h3 className="text-base font-bold text-gray-900">{category.category}</h3>
+                    <h3 className="text-base font-semibold text-white">{category.category}</h3>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2.5 py-1 bg-white border border-gray-200/80 text-gray-800 rounded-full text-xs font-medium"
+                        className="px-2.5 py-1 bg-line text-slate-200 rounded-full text-xs font-medium"
                       >
                         {skill}
                       </span>
@@ -266,13 +263,13 @@ export default function Skills() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="bg-gray-50/80 border border-gray-100 rounded-2xl p-5 md:p-6"
+            className="bg-panel border border-line rounded-sm p-5 md:p-6"
           >
             <div className="flex flex-wrap justify-center gap-2">
               {(selectedCategory ? selectedCategory.skills : coreSkills).map((skill) => (
                 <span
                   key={skill}
-                  className="px-3.5 py-1.5 bg-white border border-gray-200/80 text-gray-800 rounded-full text-sm font-medium shadow-2xs"
+                  className="px-3.5 py-1.5 bg-line text-slate-200 rounded-full text-sm font-medium shadow-2xs"
                 >
                   {skill}
                 </span>

@@ -1,50 +1,141 @@
-html, body {
-  margin: 0;
-  padding: 0;
-  background: #111827; /* Tailwind gray-900 */
-  text-align: center;
-  overflow-x: hidden;
+:root {
+  font-family: Inter, sans-serif;
+  color: #f6f8fc;
+  background: #060c16;
+  --edge: max(6vw, (100vw - 1480px)/2);
 }
-
-body {
-  margin: 0;
-  padding: 0;
-  background: #111827; /* Tailwind gray-900 */
-  text-align: center;
-}
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+  html { scroll-behavior: smooth; }
+}
+::selection { background: #ffb491; color: #080c13 }
+a:hover { color: var(--color-accent) }
+.topbar, .horizon, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--edge);
+}
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: clamp(80px, 12svh, 128px);
+  font-size: 15px;
+  font-weight: 500;
+}
+.brand { font-size: 30px; font-weight: 600; letter-spacing: -.08em }
+.brand span { color: var(--color-accent) }
+.links { display: flex; gap: 3vw; position: absolute; left: 50%; transform: translateX(-50%) }
+.actions a, .horizon > *, footer a { display: inline-flex; align-items: center; gap: 9px }
+@media (prefers-reduced-motion: no-preference) {
+  .topbar { transition: transform .25s ease, background-color .2s, height .2s }
+}
+.topbar.shown, .topbar.away {
+  height: 68px;
+  background: #060c16f7;
+  border-bottom: 1px solid var(--color-line);
+}
+.topbar.away:not(:has(:focus-visible)) { transform: translateY(-100%) }
+.socials { display: flex; gap: 6px; margin-left: auto }
+.socials a { display: grid; place-items: center; width: 40px; height: 40px }
+.socials svg { width: 18px; height: 18px }
+main section, footer { scroll-margin-top: 68px }
+.topbar button { display: none }
+#hero {
+  min-height: max(670px, 100svh);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding: 140px var(--edge) 100px;
+  background: #080f1d;
+}
+#hero canvas, #hero::before {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
+}
+#hero::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg,#040a14ed, #050b17bf 36%,transparent 64%),
+    linear-gradient(0deg,#060c16,transparent 18%);
+}
+h1 { font-size: clamp(62px, 7.25vw, 134px); line-height: .99; font-weight: 500; letter-spacing: -.064em }
+.intro p { margin: 30px 0 36px; font-size: clamp(16px,1.35vw,22px); color: #bec9dc; line-height: 1.65; letter-spacing: -.02em }
+.intro strong { font-weight: 500; color: white }
+.actions { display: flex; gap: 32px; font-weight: 500 }
+.actions a:first-child { background: white; color: #0b1220; padding: 15px 21px; gap: 22px }
+.actions a:first-child:hover { background: var(--color-accent) }
+.horizon { justify-content: flex-end; position: absolute; inset: auto 0 5%; color: #c8d4e5; font: 12px monospace; letter-spacing: .09em; text-transform: uppercase }
+main { overflow: clip }
+main section { border-top: 1px solid var(--color-line); padding-inline: 3vw }
+main h2 { font-size: clamp(34px,4vw,62px); letter-spacing: -.055em; font-weight: 500 }
+main h3 { letter-spacing: -.025em }
+main span.rounded-full { font-family: monospace }
+footer { position: relative; isolation: isolate; border-top: 1px solid var(--color-line); gap: 24px; padding-block: 36px 174px; font-size: 14px; flex-wrap: wrap }
+footer span { margin-right: auto; color: var(--color-muted) }
+footer svg { width: 16px }
+@media(max-width: 760px) {
+  .links { display: none }
+  .links.open { display: flex; position: fixed; inset: 0; transform: none; background: #060c16; flex-direction: column; justify-content: center; align-items: center; font-size: 32px; gap: 24px }
+  body:has(.links.open) { overflow: hidden }
+  .topbar.expanded .brand, .topbar.expanded .socials, .topbar button { z-index: 1; position: relative }
+  .topbar button { display: block; position: relative; margin-left: 20px }
+  footer span { width: 100% }
+  footer { gap: 16px }
+}
+@media(max-aspect-ratio: 1/1), (max-width: 600px) {
+  #hero { align-items: end; padding-bottom: max(100px,13svh) }
+  #hero::before { background: linear-gradient(0deg,#060c16 1%,#050b16ba 33%,transparent 62%),linear-gradient(60deg,#040a14b0,transparent 65%) }
+  h1 { font-size: clamp(40px,min(13.7vw, 10svh),115px) }
+  .intro p { font-size: clamp(14px,4vw,19px); margin: 20px 0 26px }
+  .actions { gap: 24px; font-size: 14px }
+  .actions a:first-child { padding: 13px 16px; gap: 12px }
+  .horizon { font-size: 10px }
+}
+@media (max-width: 460px) {
+  .actions { gap: 4vw; font-size: clamp(12px, 3.55vw, 14px) }
+  .actions a { gap: 3px; white-space: nowrap }
+  .actions a:first-child { gap: 6px; padding-inline: 3vw }
+  .actions svg { width: 15px }
 }
 
-.card {
-  padding: 2em;
+.lakebed {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 65% 110%, #10233d, transparent 70%);
 }
-
-.read-the-docs {
-  color: #888;
+.lakebed pre {
+  position: absolute;
+  bottom: -16px;
+  font: 12px/10px monospace;
+  color: #223d5d;
+}
+.lakebed .far { bottom: 1px; color: #172d48 }
+.lakebed .reeds { left: 9%; bottom: 22px; color: #345676 }
+.lakebed .right { right: 9%; transform: scaleX(-1) scale(.8); bottom: 30px }
+.fish {
+  position: absolute;
+  bottom: 120px;
+  left: 0;
+  font: 14px monospace;
+  color: #779dc1;
+  transform: translateX(23vw);
+}
+.fish.returning { bottom: 86px; font-size: 12px; transform: translateX(66vw) }
+.fish.gold { color: var(--color-accent); bottom: 105px; font-size: 11px; opacity: 0 }
+@keyframes swim {
+  from { transform: translate(-100%, 0) }
+  50% { transform: translate(calc(50vw - 50%), -9px) }
+  to { transform: translate(100vw, 0) }
+}
+@keyframes glint {
+  0%, 67%, 100% { opacity: 0 }
+  72%, 94% { opacity: .85 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fish { animation: swim 46s linear -12s infinite }
+  .fish.returning { animation: swim 55s linear -19s infinite reverse }
+  .fish.gold { animation: swim 35s linear infinite, glint 105s linear infinite }
 }

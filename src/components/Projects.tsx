@@ -244,14 +244,14 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
     <AnimatePresence>
       {isOpen && project && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <motion.div
-            className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-4 relative min-h-[50vh] max-h-[80vh] overflow-y-auto text-left"
+            className="bg-panel border border-line rounded-sm shadow-2xl max-w-4xl w-full p-4 relative min-h-[50vh] max-h-[80vh] overflow-y-auto text-left"
             initial={{ scale: 0.95, y: 40, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, y: 40, opacity: 0 }}
@@ -259,7 +259,7 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
             onClick={e => e.stopPropagation()}
           >
             <button
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700"
+              className="absolute top-4 right-4 p-2 bg-panel text-white hover:text-accent cursor-pointer"
               onClick={onClose}
               aria-label="Close"
             >
@@ -267,7 +267,7 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
             </button>
             {(project.modalImage || project.image) && (
               <div
-                className="w-full h-48 rounded-xl mb-4 overflow-hidden flex items-center justify-center"
+                className="w-full h-48 rounded-sm mb-4 overflow-hidden flex items-center justify-center"
                 style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
               >
                 <img
@@ -277,32 +277,32 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                 />
               </div>
             )}
-            <h3 className="text-2xl font-bold text-gray-900 mb-1">{project.title}</h3>
-            <p className="text-gray-700 mb-2">{project.description}</p>
+            <h3 className="text-2xl font-semibold text-white mb-1">{project.title}</h3>
+            <p className="text-slate-300 mb-2">{project.description}</p>
             <div className="flex flex-wrap gap-2 mb-4">
               {project.tech.map((tech: string, i: number) => (
-                <span key={i} className="px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">{tech}</span>
+                <span key={i} className="px-3 py-1 rounded-full text-sm font-medium bg-line text-slate-200">{tech}</span>
               ))}
             </div>
             <div className="space-y-4">
               {problem && (
                 <div>
-                  <h4 className="font-bold text-base mb-1">Problem</h4>
-                  <p className="text-gray-900">{problem}</p>
+                  <h4 className="font-semibold text-base mb-1">Problem</h4>
+                  <p className="text-white">{problem}</p>
                 </div>
               )}
               {solution && (
                 <div>
-                  <h4 className="font-bold text-base mb-1">Solution</h4>
-                  <p className="text-gray-900">{solution}</p>
+                  <h4 className="font-semibold text-base mb-1">Solution</h4>
+                  <p className="text-white">{solution}</p>
                 </div>
               )}
               {keyFeatures.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-base mb-1">Key Features</h4>
+                  <h4 className="font-semibold text-base mb-1">Key Features</h4>
                   <ul className="list-none pl-0 space-y-1">
                     {keyFeatures.map((feature, i) => (
-                      <li key={i} className={`text-gray-900 ${feature.startsWith('  - ') ? 'pl-4' : ''}`}>
+                      <li key={i} className={`text-white ${feature.startsWith('  - ') ? 'pl-4' : ''}`}>
                         {feature.startsWith('  - ') ? <span className="inline-block mr-2">•</span> : ''}{feature.replace(/^\s*-?\s*/, '').trim()}
                       </li>
                     ))}
@@ -311,8 +311,8 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
               )}
               {impact && (
                 <div>
-                  <h4 className="font-bold text-base mb-1">Impact</h4>
-                  <p className="text-gray-900">{impact}</p>
+                  <h4 className="font-semibold text-base mb-1">Impact</h4>
+                  <p className="text-white">{impact}</p>
                 </div>
               )}
             </div>
@@ -322,7 +322,7 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                   href={project.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2 border border-slate-600 text-white font-medium hover:border-accent transition"
                 >
                   <ExternalLink className="w-5 h-5" />
                   Visit Website
@@ -333,7 +333,7 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-black text-white font-semibold shadow hover:bg-gray-900 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2 border border-slate-600 text-white font-medium hover:border-accent transition"
                 >
                   <Github className="w-5 h-5" />
                   Code
@@ -344,7 +344,7 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                   href={project.video}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-orange-500 text-white font-semibold shadow hover:bg-orange-600 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2 border border-slate-600 text-white font-medium hover:border-accent transition"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-3A2.25 2.25 0 008.25 5.25V9m7.5 0v10.5A2.25 2.25 0 0113.5 21h-3a2.25 2.25 0 01-2.25-2.25V9m7.5 0h.75A2.25 2.25 0 0121 11.25v1.5A2.25 2.25 0 0118.75 15H17.5m-11-6h-.75A2.25 2.25 0 003 11.25v1.5A2.25 2.25 0 005.25 15H6.5m0-6V5.25A2.25 2.25 0 018.75 3h6.5A2.25 2.25 0 0117.5 5.25V9" /></svg>
                   Submission & Video
@@ -361,10 +361,10 @@ function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   return (
-    <section id="projects" className="py-20 bg-white">
+    <section id="projects" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-16"
+          className="text-3xl md:text-4xl font-semibold text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -392,11 +392,11 @@ export default function Projects() {
                 show: { opacity: 1, y: 0 }
               }}
               whileHover={{ y: -8 }}
-              className="group relative bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer flex flex-col h-full"
+              className="group relative bg-panel border border-line rounded-sm overflow-hidden shadow-lg cursor-pointer flex flex-col h-full"
               onClick={() => setSelectedProject(project)}
             >
               <div
-                className="aspect-video overflow-hidden bg-gray-100 flex items-center justify-center"
+                className="aspect-video overflow-hidden bg-line flex items-center justify-center"
                 style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
               >
                 {project.image ? (
@@ -410,13 +410,13 @@ export default function Projects() {
                 )}
               </div>
               <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
-                <p className="text-gray-600 mb-4">{project.description}</p>
+                <h3 className="text-xl font-semibold text-white mb-2">{project.title}</h3>
+                <p className="text-muted mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tech.map((tech: string, techIndex: number) => (
                     <span
                       key={techIndex}
-                      className="px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800"
+                      className="px-3 py-1 rounded-full text-sm font-medium bg-line text-slate-200"
                     >
                       {tech}
                     </span>
@@ -429,7 +429,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap rounded-lg bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700 transition"
+                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap border border-slate-600 text-white font-medium hover:border-accent transition"
                     >
                       <ExternalLink className="w-5 h-5" />
                       Visit Website
@@ -441,7 +441,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap rounded-lg bg-black text-white font-semibold shadow hover:bg-gray-900 transition"
+                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap border border-slate-600 text-white font-medium hover:border-accent transition"
                     >
                       <Github className="w-5 h-5" />
                       Code
@@ -453,7 +453,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap rounded-lg bg-orange-500 text-white font-semibold shadow hover:bg-orange-600 transition"
+                      className="inline-flex items-center gap-2 px-3 py-2 whitespace-nowrap border border-slate-600 text-white font-medium hover:border-accent transition"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-3A2.25 2.25 0 008.25 5.25V9m7.5 0v10.5A2.25 2.25 0 0113.5 21h-3a2.25 2.25 0 01-2.25-2.25V9m7.5 0h.75A2.25 2.25 0 0121 11.25v1.5A2.25 2.25 0 0118.75 15H17.5m-11-6h-.75A2.25 2.25 0 003 11.25v1.5A2.25 2.25 0 005.25 15H6.5m0-6V5.25A2.25 2.25 0 018.75 3h6.5A2.25 2.25 0 0117.5 5.25V9" /></svg>
                       Submission & Video
@@ -465,13 +465,13 @@ export default function Projects() {
           ))}
         </motion.div>
         <div className="mt-16 text-center">
-          <p className="text-gray-700">
+          <p className="text-slate-300">
             For more projects and code repositories, click{' '}
             <a
               href="https://github.com/cblankenback?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-indigo-700 hover:underline"
+              className="text-accent hover:underline"
             >
               here
             </a>.
