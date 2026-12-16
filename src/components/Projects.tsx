@@ -60,7 +60,7 @@ const projectsData: Project[] = [
     description: 'Real-time British Sign Language (BSL) translator web app.',
     tech: ['Python', 'Streamlit', 'MediaPipe', 'Groq AI API', 'REST APIs'],
     github: 'https://github.com/cblankenback/KellerApp',
-    video: 'https://dorahacks.io/buidl/21663/',
+    video: 'https://dorahacks.io/build/21663',
     details: [
       'Problem: Communication barriers for individuals using British Sign Language.',
       'Solution: Developed an interactive, real-time translator using gesture recognition and AI.',
